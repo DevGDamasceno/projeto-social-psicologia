@@ -13,7 +13,8 @@ npm run dev
 ```
 
 Abra http://localhost:5173. Para gerar a versão final: `npm run build` (saída em `dist/`).
-Ao publicar, configure a hospedagem para responder `index.html` em qualquer endereço.
+A cada push na `main`, `.github/workflows/deploy.yml` publica no GitHub Pages (Settings > Pages > Source: GitHub Actions).
+O caminho do site fica em `vite.config.js` (`PAGES_BASE`).
 
 ## Onde trocar
 
