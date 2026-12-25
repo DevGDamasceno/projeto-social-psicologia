@@ -1,0 +1,72 @@
+.form-page { padding-bottom: 5rem; }
+.form-banner { padding: 2.5rem 0 2rem; margin-bottom: 1.5rem; }
+.form-banner h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); margin-bottom: 0.3em; }
+.form-banner p { margin: 0; font-size: 1.15rem; }
+.form-atendimento .form-banner { background: var(--yellow); }
+.form-psicologos .form-banner { background: var(--petrol); color: var(--white); }
+
+.prototype-note { background: var(--mist); padding: 0.75rem 1rem; border-radius: 10px; font-weight: 600; }
+.crisis { font-size: 1rem; border: 1px solid var(--control-line); border-radius: 10px; padding: 0.5rem 1rem; }
+
+.progress { margin: 2rem 0 1.5rem; }
+.progress h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 0.75rem; }
+.progress-count { display: block; font: 600 1rem/1.6 var(--font-body); letter-spacing: 0; }
+.progress-track { display: flex; gap: 6px; }
+.progress-track span { flex: 1; height: 8px; border-radius: 99px; background: var(--line); }
+.form-atendimento .progress-track .is-on { background: var(--yellow); box-shadow: inset 0 0 0 1px var(--petrol-dark); }
+.form-psicologos .progress-track .is-on { background: var(--petrol); }
+
+.field { border: 0; margin: 0 0 1.6rem; padding: 0; min-width: 0; }
+.field > label:not(.choice-row), .field legend { display: block; padding: 0; margin-bottom: 0.35rem; font-weight: 650; }
+.optional { font-weight: 400; }
+.help { font-size: 0.975rem; color: #355660; margin-bottom: 0.5rem; }
+.error { color: var(--error); font-weight: 600; font-size: 1rem; margin: 0.4rem 0; }
+.counter { font-size: 0.95rem; text-align: right; margin: 0.25rem 0 0; }
+.field-note { background: var(--mist); border-radius: 10px; padding: 0.75rem 1rem; }
+
+input:not([type='checkbox']):not([type='radio']), select, textarea {
+  width: 100%; min-width: 0; min-height: 50px; padding: 0.7rem 0.9rem;
+  font: 400 1.0625rem/1.4 var(--font-body); color: var(--petrol-dark);
+  background-color: var(--white); border: 1.5px solid var(--control-line); border-radius: 10px;
+}
+textarea { resize: vertical; }
+[aria-invalid='true']:not([type='checkbox']):not([type='radio']) { border-color: var(--error) !important; border-width: 2px !important; }
+input[type='checkbox'], input[type='radio'] { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--petrol); }
+input[type='checkbox'][aria-invalid='true'], input[type='radio'][aria-invalid='true'] { outline: 2px solid var(--error); outline-offset: 1px; }
+input[aria-invalid='true']:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; }
+
+.prefixed { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; }
+.prefixed input { max-width: 12rem; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice-row {
+  display: flex; align-items: center; gap: 0.65rem; min-height: 48px; padding: 0.55rem 1rem;
+  border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer;
+}
+.choice-row:has(input:checked) { border-color: var(--petrol); background: var(--mist); }
+
+.availability { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.availability th { font-weight: 600; padding: 0.3rem; }
+.availability thead td { width: 4rem; }
+.availability tbody th { text-align: left; }
+.availability abbr { text-decoration: none; }
+.availability td label {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 3px;
+  border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer;
+}
+.availability td label:has(input:checked) { background: var(--mist); border-color: var(--petrol); }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; margin-top: 2.5rem; }
+.form-actions .btn-outline { margin-right: auto; }
+
+.confirmation { padding-top: 1rem; }
+.confirmation h2 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); }
+.next-steps { padding-left: 1.25rem; }
+.next-steps li { margin-bottom: 0.5rem; }
+.confirmation .summary-title { font-size: 1.6rem; margin-top: 3rem; }
+.summary-block h3 { margin-top: 2rem; }
+.summary-block dl { margin: 0 0 1rem; }
+.summary-block dl div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1rem; padding: 0.65rem 0; border-top: 1px solid var(--line); }
+.summary-block dt { font-weight: 650; }
+.summary-block dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+@media (max-width: 560px) { .summary-block dl div { grid-template-columns: 1fr; gap: 0.1rem; } }
